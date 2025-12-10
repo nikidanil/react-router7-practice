@@ -21,7 +21,6 @@ export const router = createBrowserRouter([
 				path: 'dashboard',
 				element: <Dashboard />,
 				loader: authLoader,
-				id: 'dashboard',
 				children: [
 					{
 						path: 'profile',
