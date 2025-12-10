@@ -1,73 +1,90 @@
-# React + TypeScript + Vite
+# 🚀 React Router Практика: Управление маршрутами и данными
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 🎯 Цель проекта
 
-Currently, two official plugins are available:
+Этот проект демонстрирует практическое применение современных возможностей **React Router (начиная с версии 6.4)**.  
+Основной фокус — показать, как использовать роутер не только для навигации, но и для управления данными, защитой маршрутов и организацией иерархии приложения.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🧩 Решаемая задача
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+Реализовано мини-приложение с аутентификацией и личным кабинетом, включающее:
 
-## Expanding the ESLint configuration
+-   Страницу входа с сохранением данных пользователя.
+-   Защищённый раздел с вложенными подстраницами.
+-   Возможность редактировать имя пользователя.
+-   Загрузку внешних данных на одной из страниц.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Проект показывает, как строить приложение на основе декларативного подхода, встроенного в React Router.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🔐 Защита маршрутов
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Доступ к приватным страницам защищён с помощью `loader`.  
+Если пользователь не авторизован, он автоматически перенаправляется на страницу входа.  
+Проверка выполняется до рендеринга компонента — безопасно и эффективно.
+
+---
+
+## 📦 Управление данными
+
+Данные пользователя хранятся в `localStorage` и доступны на всех защищённых маршрутах.  
+При входе сохраняются email и имя. В разделе настроек имя можно изменить — обновлённые данные сохраняются и используются в других разделах.
+
+---
+
+## 🌐 Вложенная маршрутизация
+
+Используется иерархическая структура маршрутов:
+
+-   `/dashboard` — родительский маршрут с общим макетом.
+-   Вложенные страницы: профиль, настройки, статистика — рендерятся через `<Outlet />`.
+
+Такой подход упрощает навигацию и позволяет разделять логику и данные на уровне маршрутов.
+
+---
+
+## 📡 Загрузка данных
+
+Перед отображением страниц данные предзагружаются:
+
+-   На странице профиля и настроек — данные пользователя.
+-   На странице статистики — внешние данные из API.
+
+Ошибки загрузки обрабатываются корректно, что обеспечивает стабильность приложения.
+
+---
+
+## 📄 Описание страниц
+
+-   **Главная (`/`)** — стартовая страница приложения. Отображается по умолчанию при первом заходе.
+-   **Вход (`/login`)** — форма авторизации. После отправки данные пользователя сохраняются, и происходит переход в личный кабинет.
+-   **Личный кабинет (`/dashboard`)** — защищённая зона. Содержит навигацию между подстраницами и общий интерфейс.
+-   **Профиль (`/dashboard/profile`)** — отображает email и имя пользователя. Данные загружаются до рендеринга страницы.
+-   **Настройки (`/dashboard/settings`)** — позволяет изменить имя пользователя. После сохранения данные обновляются и доступны в других разделах.
+-   **Статистика (`/dashboard/stats`)** — демонстрирует загрузку внешних данных из публичного API. Используется для проверки работы асинхронных `loader`'ов.
+
+---
+
+## 🛠 Установка и запуск
+
+### 1. Установите зависимости
+
+Выполните в корне проекта:
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Запустите приложение в режиме разработки
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+## 🙌 Заключение
+
+Проект демонстрирует **современный подход к построению SPA на React** с использованием встроенных возможностей React Router.  
+Он может служить шаблоном для личных кабинетов, админ-панелей и других приложений с авторизацией и разграничением доступа.
